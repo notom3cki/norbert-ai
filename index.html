@@ -212,6 +212,8 @@
           </div>
           <label for="msg">Co chciałbyś zautomatyzować?</label>
           <textarea id="msg" rows="5" placeholder="Np. codziennie ręcznie przepisuję zamówienia z maili do arkusza…" required></textarea>
+          <div class="hp" aria-hidden="true"><label>Nie wypełniaj tego pola<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="note">Dane wykorzystam wyłącznie do odpowiedzi na Twoją wiadomość.</p>
           <button class="btn" type="submit">Wyślij wiadomość</button>
           <p class="form-msg" id="formMsg" role="status"></p>
         </form>
@@ -246,7 +248,8 @@
             <label for="topic">O czym chcesz porozmawiać? (opcjonalnie)</label>
             <textarea id="topic" rows="3" placeholder="Np. chcę zautomatyzować obsługę zapytań ofertowych…"></textarea>
 
-            <p class="note">To prośba o termin. Potwierdzę go e-mailem lub zaproponuję inny.</p>
+            <div class="hp" aria-hidden="true"><label>Nie wypełniaj tego pola<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <p class="note">To prośba o termin. Potwierdzę go e-mailem lub zaproponuję inny. Dane wykorzystam wyłącznie do kontaktu w tej sprawie.</p>
             <button class="btn" type="submit">Zaproponuj termin</button>
             <p class="form-msg" id="meetMsg" role="status"></p>
           </form>

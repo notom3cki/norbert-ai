@@ -4,6 +4,54 @@
 
   $('year').textContent = new Date().getFullYear();
 
+  /* ---------- Wysyłka formularzy ---------- */
+  // USTAWIENIA – wklej swoje dane z usługi do formularzy (patrz instrukcja w odpowiedzi):
+  //  • Formspree:  FORM_ENDPOINT = 'https://formspree.io/f/TWOJE_ID'          (FORM_ACCESS_KEY zostaw puste)
+  //  • Web3Forms:  FORM_ENDPOINT = 'https://api.web3forms.com/submit'         + FORM_ACCESS_KEY = 'twój klucz'
+  var FORM_ENDPOINT   = '';
+  var FORM_ACCESS_KEY = '';
+
+  // Wysyła dane JSON-em do usługi formularzy i pokazuje stan w elemencie msgEl.
+  function submitForm(payload, formEl, msgEl, okText, onOk) {
+    var btn = formEl.querySelector('button[type="submit"]');
+    msgEl.classList.remove('err');
+
+    // Pole-pułapka dla botów: człowiek go nie widzi, więc jeśli jest wypełnione, to bot.
+    var trap = formEl.querySelector('.hp input');
+    if (trap && trap.value) { msgEl.textContent = okText; formEl.reset(); return; }
+
+    if (!FORM_ENDPOINT) {
+      msgEl.classList.add('err');
+      msgEl.textContent = 'Formularz nie jest jeszcze skonfigurowany.';
+      if (window.console) console.warn('Ustaw FORM_ENDPOINT w script.js, aby formularze wysyłały wiadomości.');
+      return;
+    }
+    if (FORM_ACCESS_KEY) { payload.access_key = FORM_ACCESS_KEY; payload.subject = payload._subject; }
+
+    btn.disabled = true;
+    msgEl.textContent = 'Wysyłanie…';
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok || data.success === false) throw new Error('send failed');
+        });
+      })
+      .then(function () { msgEl.textContent = okText; onOk(); })
+      .catch(function () {
+        msgEl.classList.add('err');
+        msgEl.textContent = 'Nie udało się wysłać. Spróbuj ponownie za chwilę.';
+      })
+      .finally(function () { clearTimeout(timer); btn.disabled = false; });
+  }
+
   /* ---------- Animacja przepływu agenta AI ---------- */
   var steps = document.querySelectorAll('#flow li');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,9 +82,11 @@
     msg.classList.remove('err');
     if (!name || !text) { msg.classList.add('err'); msg.textContent = 'Uzupełnij imię i opis.'; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.classList.add('err'); msg.textContent = 'Podaj poprawny adres e-mail.'; return; }
-    // TODO: podłącz prawdziwą wysyłkę (np. Formspree, Web3Forms, własne API) – na razie tylko potwierdzenie w przeglądarce.
-    msg.textContent = 'Dziękuję! Odezwę się wkrótce.';
-    $('contactForm').reset();
+    submitForm(
+      { _subject: 'Nowa wiadomość ze strony', name: name, email: email, message: text },
+      $('contactForm'), msg, 'Dziękuję! Odezwę się wkrótce.',
+      function () { $('contactForm').reset(); }
+    );
   });
 
   /* ---------- Zakładki: wiadomość / umów rozmowę ---------- */
@@ -129,11 +179,18 @@
     if (!chosenDay || !chosenTime) { msg.textContent = 'Wybierz dzień i godzinę.'; return; }
     if (!name) { msg.textContent = 'Podaj imię.'; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Podaj poprawny adres e-mail.'; return; }
-    // TODO: wyślij dane (name, email, chosenDay, chosenTime, $('topic').value) przez backend / Formspree.
     msg.classList.remove('err');
-    msg.textContent = 'Dziękuję! Zapisałem prośbę: ' + chosenDay + ', ' + chosenTime + '. Potwierdzę termin e-mailem.';
-    $('meetForm').reset();
-    chosenDay = chosenTime = null;
-    document.querySelectorAll('#days .chip-btn, #slots .chip-btn').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    var day = chosenDay, time = chosenTime;               // zapamiętane, bo wysyłka jest asynchroniczna
+    submitForm(
+      { _subject: 'Prośba o termin rozmowy', name: name, email: email,
+        preferred_day: day, preferred_time: time, topic: $('topic').value.trim() },
+      $('meetForm'), msg,
+      'Dziękuję! Zapisałem prośbę: ' + day + ', ' + time + '. Potwierdzę termin e-mailem.',
+      function () {
+        $('meetForm').reset();
+        chosenDay = chosenTime = null;
+        document.querySelectorAll('#days .chip-btn, #slots .chip-btn').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      }
+    );
   });
 })();

@@ -134,6 +134,8 @@ textarea{resize:vertical}
 .chip-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#04130d;font-weight:700}
 .chip-btn[aria-pressed="true"] small{color:#04130d}
 .chip-btn:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
 .note{color:var(--muted);font-size:.85rem;margin:10px 0 0}
 #bookingEmbed iframe{width:100%;height:680px;border:0;border-radius:10px;background:#fff}
 
