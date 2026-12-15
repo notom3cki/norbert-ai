@@ -114,6 +114,29 @@ textarea{resize:vertical}
 .form-msg{min-height:1.5em;margin:6px 0 0;font-weight:600;color:var(--brand)}
 .form-msg.err{color:#f87171}
 
+/* tabs */
+.tabs{display:flex;gap:6px;margin-bottom:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:5px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:11px 12px;border-radius:9px;cursor:pointer}
+.tab:hover{color:var(--ink)}
+.tab.active{background:var(--card);color:var(--brand);box-shadow:inset 0 0 0 1px var(--line)}
+.tab:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* meeting booking */
+.meet-intro{margin-bottom:6px}
+.meet-intro p{margin:0 0 6px}
+.meet-intro ul{margin:0 0 10px;padding-left:20px;color:var(--muted)}
+.lbl{display:block;font-size:.85rem;color:var(--muted);font-weight:600;margin:14px 0 8px}
+.days,.slots{display:flex;flex-wrap:wrap;gap:8px}
+.chip-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem;padding:9px 13px;border-radius:10px;cursor:pointer;text-align:center;line-height:1.25}
+.chip-btn small{display:block;color:var(--muted);font-size:.74rem}
+.chip-btn:hover{border-color:var(--brand)}
+.chip-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#04130d;font-weight:700}
+.chip-btn[aria-pressed="true"] small{color:#04130d}
+.chip-btn:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.note{color:var(--muted);font-size:.85rem;margin:10px 0 0}
+#bookingEmbed iframe{width:100%;height:680px;border:0;border-radius:10px;background:#fff}
+
 .footer{padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 .foot-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 

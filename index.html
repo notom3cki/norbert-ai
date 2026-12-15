@@ -33,8 +33,8 @@
         <h1>Agenci AI i automatyzacja, <span class="grad">które odciążają Twoją firmę.</span></h1>
         <p class="lead">Cześć, jestem Norbert. Jako <strong>vibe coder</strong> buduję z AI rozwiązania szyte na miarę: od automatyzacji powtarzalnych zadań po agentów AI, którzy odpowiadają klientom, porządkują dokumenty i przygotowują raporty.</p>
         <div class="cta-row">
-          <a href="#kontakt" class="btn">Opisz mi swój proces</a>
-          <a href="#oferta" class="btn btn-ghost">Zobacz, co robię</a>
+          <a href="#kontakt" class="btn" data-open-tab="msg">Opisz mi swój proces</a>
+          <a href="#kontakt" class="btn btn-ghost" data-open-tab="meet">📅 Umów rozmowę</a>
         </div>
         <ul class="hero-points">
           <li>Na start mały, jasno opisany pilotaż</li>
@@ -194,19 +194,64 @@
   <section class="section cta" id="kontakt">
     <div class="wrap narrow">
       <div class="center">
-        <h2>Opisz mi swój proces</h2>
-        <p class="sub">Napisz kilka zdań o tym, co chciałbyś usprawnić. Odpowiem z propozycją, od czego zacząć. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
+        <h2>Porozmawiajmy</h2>
+        <p class="sub">Napisz kilka zdań o tym, co chcesz usprawnić, albo umów krótką rozmowę online. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
       </div>
-      <form id="contactForm" class="form" novalidate>
-        <div class="row">
-          <div><label for="name">Imię</label><input id="name" type="text" autocomplete="name" required></div>
-          <div><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div>
+
+      <div class="tabs" role="tablist" aria-label="Sposób kontaktu">
+        <button type="button" role="tab" class="tab active" id="tab-msg" aria-controls="panel-msg" aria-selected="true">✉️ Napisz wiadomość</button>
+        <button type="button" role="tab" class="tab" id="tab-meet" aria-controls="panel-meet" aria-selected="false" tabindex="-1">📅 Umów rozmowę</button>
+      </div>
+
+      <!-- Panel: wiadomość -->
+      <div id="panel-msg" role="tabpanel" aria-labelledby="tab-msg">
+        <form id="contactForm" class="form" novalidate>
+          <div class="row">
+            <div><label for="name">Imię</label><input id="name" type="text" autocomplete="name" required></div>
+            <div><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div>
+          </div>
+          <label for="msg">Co chciałbyś zautomatyzować?</label>
+          <textarea id="msg" rows="5" placeholder="Np. codziennie ręcznie przepisuję zamówienia z maili do arkusza…" required></textarea>
+          <button class="btn" type="submit">Wyślij wiadomość</button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+
+      <!-- Panel: umówienie rozmowy -->
+      <div id="panel-meet" role="tabpanel" aria-labelledby="tab-meet" hidden>
+        <div class="form">
+          <div class="meet-intro">
+            <p><strong>Rozmowa online, ok. 30 minut.</strong> Na spotkaniu:</p>
+            <ul>
+              <li>wyjaśnię, o co chodzi we wdrożeniach AI i automatyzacji,</li>
+              <li>powiem, co mogę zrobić bezpośrednio w Twojej firmie,</li>
+              <li>wskażę proces, od którego najlepiej zacząć.</li>
+            </ul>
+          </div>
+
+          <!-- Jeśli w script.js ustawisz BOOKING_URL (np. Calendly / Cal.com), tutaj pojawi się prawdziwy kalendarz. -->
+          <div id="bookingEmbed" hidden></div>
+
+          <form id="meetForm" novalidate>
+            <span class="lbl" id="dayLabel">1. Wybierz dzień</span>
+            <div class="days" id="days" role="group" aria-labelledby="dayLabel"></div>
+
+            <span class="lbl" id="timeLabel">2. Wybierz godzinę</span>
+            <div class="slots" id="slots" role="group" aria-labelledby="timeLabel"></div>
+
+            <div class="row">
+              <div><label for="mName">Imię</label><input id="mName" type="text" autocomplete="name" required></div>
+              <div><label for="mEmail">E-mail</label><input id="mEmail" type="email" autocomplete="email" required></div>
+            </div>
+            <label for="topic">O czym chcesz porozmawiać? (opcjonalnie)</label>
+            <textarea id="topic" rows="3" placeholder="Np. chcę zautomatyzować obsługę zapytań ofertowych…"></textarea>
+
+            <p class="note">To prośba o termin. Potwierdzę go e-mailem lub zaproponuję inny.</p>
+            <button class="btn" type="submit">Zaproponuj termin</button>
+            <p class="form-msg" id="meetMsg" role="status"></p>
+          </form>
         </div>
-        <label for="msg">Co chciałbyś zautomatyzować?</label>
-        <textarea id="msg" rows="5" placeholder="Np. codziennie ręcznie przepisuję zamówienia z maili do arkusza…" required></textarea>
-        <button class="btn" type="submit">Wyślij wiadomość</button>
-        <p class="form-msg" id="formMsg" role="status"></p>
-      </form>
+      </div>
     </div>
   </section>
 
